@@ -21,7 +21,7 @@ const DIMENSION_LABELS: Record<Dimension, string> = {
   SEGMENT: 'Segment',
 };
 
-const BAR_COLORS = ['#6366f1', '#a78bfa', '#c4b5fd', '#818cf8', '#4f46e5'];
+const BAR_COLORS = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff'];
 
 const KPI_DESCRIPTIONS: Record<string, string> = {
   'Bookings': 'Total value of closed-won opportunities',
@@ -132,20 +132,20 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
             <AreaChart data={data.timeSeries} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
+                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.2} />
                   <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
               <XAxis
                 dataKey="quarter"
-                tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11 }}
+                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={areaFormatter}
-                tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11 }}
+                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={70}
@@ -158,7 +158,7 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
                 strokeWidth={2.5}
                 fill="url(#areaGrad)"
                 dot={{ fill: '#6366f1', r: 4, strokeWidth: 0 }}
-                activeDot={{ r: 6, fill: '#a78bfa' }}
+                activeDot={{ r: 6, fill: '#818cf8' }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -182,18 +182,18 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
           </div>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={breakdown} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" horizontal={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" horizontal={false} />
               <XAxis
                 type="number"
                 tickFormatter={areaFormatter}
-                tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11 }}
+                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 type="category"
                 dataKey="label"
-                tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12 }}
+                tick={{ fill: 'rgba(26,29,46,0.7)', fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={80}

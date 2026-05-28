@@ -7,7 +7,7 @@ interface SparklineProps {
 }
 
 export function Sparkline({ data, positive }: SparklineProps) {
-  const color = positive ? '#4ade80' : '#f87171';
+  const color = positive ? '#059669' : '#dc2626';
   return (
     <ResponsiveContainer width="100%" height={40}>
       <LineChart data={data}>
