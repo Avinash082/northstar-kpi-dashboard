@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { useDataset } from './hooks/useDataset';
 import { deriveKpiCards, deriveDrillDown } from './lib/kpiEngine';
 import { KpiCardComponent } from './components/KpiCardComponent';
 import { DrillDown } from './components/DrillDown';
+import { useTheme } from './context/ThemeContext';
 import type { KpiName } from './types';
 
 function LoadingScreen() {
@@ -28,6 +30,7 @@ function ErrorScreen({ message }: { message: string }) {
 export default function App() {
   const { rows, status, error } = useDataset();
   const [activeKpi, setActiveKpi] = useState<KpiName | null>(null);
+  const { theme, toggleTheme } = useTheme();
 
   const cards = useMemo(() => {
     if (rows.length === 0) return [];
@@ -53,6 +56,18 @@ export default function App() {
           </div>
         </div>
         <div className="header-right">
+          <button 
+            className="theme-toggle" 
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? (
+              <Moon size={18} strokeWidth={1.5} />
+            ) : (
+              <Sun size={18} strokeWidth={1.5} />
+            )}
+          </button>
           <span className="header-badge">Live</span>
           <span className="header-period">4QFY26 — Current Quarter</span>
         </div>

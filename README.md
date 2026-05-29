@@ -46,6 +46,18 @@ src/
 | Lucide React | Consistent, tree-shakable icon set |
 | CSS variables (no CSS-in-JS) | Zero runtime cost; easy theming; readable |
 
+## Theme Toggle
+
+The dashboard supports **Light and Dark themes** with automatic persistence:
+
+- **Toggle Button**: Click the sun/moon icon in the top-right header to switch themes
+- **Automatic Persistence**: Your theme preference is saved in `localStorage` and restored on page reload
+- **Real-time Updates**: All charts, cards, tables, and UI elements adapt instantly
+- **Theme-Aware Colors**:
+  - Light mode: Clean, bright interface for daytime use
+  - Dark mode: Eye-friendly interface for low-light environments
+- **Implementation**: Uses React Context (`ThemeContext`) with CSS custom properties for seamless switching
+
 ## KPI Definitions
 
 | # | KPI | Computation |

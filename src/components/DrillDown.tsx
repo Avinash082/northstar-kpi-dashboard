@@ -5,6 +5,7 @@ import {
   ResponsiveContainer, Cell,
 } from 'recharts';
 import { ArrowLeft, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 import type { DrillDownData } from '../types';
 import { formatValue, formatDelta, formatPct } from '../lib/formatters';
 
@@ -21,7 +22,8 @@ const DIMENSION_LABELS: Record<Dimension, string> = {
   SEGMENT: 'Segment',
 };
 
-const BAR_COLORS = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff'];
+const BAR_COLORS_LIGHT = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff'];
+const BAR_COLORS_DARK = ['#6366f1', '#a78bfa', '#c4b5fd', '#818cf8', '#4f46e5'];
 
 const KPI_DESCRIPTIONS: Record<string, string> = {
   'Bookings': 'Total value of closed-won opportunities',
@@ -75,6 +77,7 @@ function CustomTooltip({ active, payload, label, format }: any) {
 
 export function DrillDown({ data, onBack }: DrillDownProps) {
   const [activeDim, setActiveDim] = useState<Dimension>('THEATER');
+  const { theme } = useTheme();
 
   const breakdownMap: Record<Dimension, typeof data.theaterBreakdown> = {
     THEATER: data.theaterBreakdown,
@@ -83,6 +86,12 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
   };
 
   const breakdown = breakdownMap[activeDim];
+
+  // Theme-aware colors
+  const gridStroke = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+  const tickFill = theme === 'dark' ? 'rgba(255,255,255,0.45)' : 'rgba(26,29,46,0.6)';
+  const yAxisFill = theme === 'dark' ? 'rgba(255,255,255,0.6)' : 'rgba(26,29,46,0.7)';
+  const BAR_COLORS = theme === 'dark' ? BAR_COLORS_DARK : BAR_COLORS_LIGHT;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const areaFormatter = (value: any) => formatValue(value, data.format);
@@ -136,16 +145,16 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
                   <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
               <XAxis
                 dataKey="quarter"
-                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
+                tick={{ fill: tickFill, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={areaFormatter}
-                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
+                tick={{ fill: tickFill, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 width={70}
@@ -182,18 +191,18 @@ export function DrillDown({ data, onBack }: DrillDownProps) {
           </div>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={breakdown} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" horizontal={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} horizontal={false} />
               <XAxis
                 type="number"
                 tickFormatter={areaFormatter}
-                tick={{ fill: 'rgba(26,29,46,0.6)', fontSize: 11 }}
+                tick={{ fill: tickFill, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 type="category"
                 dataKey="label"
-                tick={{ fill: 'rgba(26,29,46,0.7)', fontSize: 12 }}
+                tick={{ fill: yAxisFill, fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 width={80}
